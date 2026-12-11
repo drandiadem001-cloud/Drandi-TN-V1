@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Drandi-TN</string>
+    <string name="vpn_session">CoreLink Route</string>
+    <string name="notif_vpn_title">CoreLink</string>
+    <string name="notif_vpn_text">Protected route active</string>
+    <string name="ch_vpn">corelink_route_ch</string>
+    <string name="ch_vpn_name">CoreLink Route</string>
+    <string name="hotkey_service_desc">Lets Drandi-TN read the keyboard keys you assigned to its shortcuts (Freeze, Ghost, Teleport, hide buttons, pause) while another app is open. Any other key is ignored and nothing is stored.</string>
+    <string name="hotkey_service_label">Drandi-TN keyboard shortcuts</string>
+</resources>

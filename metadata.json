@@ -1,0 +1,8 @@
+{
+  "name": "Remix Exact Code Cloner",
+  "description": "Accurately replicates GitHub repositories code-for-code without making any modifications, additions, or deletions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

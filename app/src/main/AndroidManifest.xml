@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.BIND_VPN_SERVICE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name=".DrandiApp"
+        android:label="Drandi-TN"
+        android:icon="@drawable/launcher_icon"
+        android:theme="@style/AppFullscreen"
+        android:allowBackup="false"
+        android:allowAudioPlaybackCapture="false"
+        android:usesCleartextTraffic="true">
+
+        <!-- LAUNCHER: SplashActivity is the entry point -->
+        <activity
+            android:name=".SplashActivity"
+            android:label="Drandi-TN"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/AppFullscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Key entry screen -->
+        <activity
+            android:name=".KeyActivity"
+            android:label="Drandi-TN"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/AppFullscreen" />
+
+        <!-- Main app screen -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|density|uiMode|fontScale|layoutDirection|locale"
+            android:label="Drandi-TN"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/AppFullscreen" />
+
+        <service
+            android:stopWithTask="false"
+            android:name=".net.CoreLinkService"
+            android:label="@string/vpn_session"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
+        <service android:name=".overlay.SignalOverlayService" android:stopWithTask="true" />
+
+        <service
+            android:name=".overlay.HotkeyService"
+            android:label="@string/hotkey_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/hotkey_service" />
+        </service>
+
+        <activity
+            android:name=".BlockedActivity"
+            android:label="Drandi-TN"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppFullscreen" />
+
+        <activity
+            android:name=".ForcedUpdateActivity"
+            android:label="Drandi-TN"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppFullscreen" />
+
+        <activity
+            android:name=".AppPickerActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|density|uiMode|fontScale|layoutDirection|locale"
+            android:label="Select application"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppFullscreen" />
+
+    </application>
+
+</manifest>
